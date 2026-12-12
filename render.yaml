@@ -1,0 +1,23 @@
+services:
+  - type: web
+    runtime: node
+    plan: free
+    name: gajalakshmi-stores
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/catalog
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: HOST
+        value: 0.0.0.0
+      - key: STORE_SECURE_COOKIE
+        value: "1"
+      - key: DATABASE_URL
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_PUBLISHABLE_KEY
+        sync: false
+      - key: STORE_ADMIN_PASSWORD
+        generateValue: true
