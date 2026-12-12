@@ -1,4 +1,5 @@
 import { mkdirSync } from 'node:fs';
+import { readFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 
@@ -63,7 +64,9 @@ async function openPostgres(databaseUrl) {
   const { default: pg } = await import('pg');
   const connectionString = new URL(databaseUrl);
   for (const option of ['ssl', 'sslmode', 'sslcert', 'sslkey', 'sslrootcert']) connectionString.searchParams.delete(option);
-  const ca = process.env.DATABASE_SSL_CA;
+  const supabaseHost = /^(?:db\.[a-z0-9-]+\.supabase\.co|[a-z0-9-]+\.pooler\.supabase\.com)$/.test(connectionString.hostname);
+  const ca = process.env.DATABASE_SSL_CA ||
+    (supabaseHost ? await readFile(new URL('./supabase/prod-ca-2021.crt', import.meta.url), 'utf8') : undefined);
   const pool = new pg.Pool({
     connectionString: connectionString.toString(),
     ssl: { rejectUnauthorized: true, ...(ca ? { ca } : {}) },

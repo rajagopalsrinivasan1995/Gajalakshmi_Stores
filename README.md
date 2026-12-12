@@ -54,9 +54,11 @@ Push the source to a private GitHub repository and connect it to a Render Bluepr
 | `DATABASE_URL` | Supabase **Connect → Session pooler** Postgres connection string with the database password filled in |
 | `SUPABASE_URL` | Supabase project URL |
 | `SUPABASE_PUBLISHABLE_KEY` | Supabase publishable key |
-| `DATABASE_SSL_CA` | Optional Supabase CA certificate in PEM format if needed to verify the database connection |
+| `DATABASE_SSL_CA` | Optional CA override in PEM format. Supabase database endpoints use the bundled Supabase CA by default. |
 
 At first startup the app creates its own `gajalakshmi_store` schema and seeds the demo catalog. The deployed catalog, uploaded images, orders and admin sessions are stored in Supabase Postgres. The demo starts with a fresh catalog database. The local SQLite file stays outside Git and can be used for local testing.
+
+The bundled [Supabase CA certificate](https://supabase-downloads.s3-ap-southeast-1.amazonaws.com/prod/ssl/prod-ca-2021.crt) validates TLS connections to Supabase’s database and pooler hosts.
 
 The Blueprint generates a password for the initial live `admin` account. Find `STORE_ADMIN_PASSWORD` in the Render service’s environment settings and keep it private. After Render assigns the public HTTPS URL, use that origin as the Supabase Auth **Site URL** before sending setup emails.
 
