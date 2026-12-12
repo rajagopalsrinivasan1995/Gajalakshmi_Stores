@@ -111,6 +111,7 @@ export const words = {
   noOrders: ['No orders yet', 'இதுவரை ஆர்டர்கள் இல்லை'], pending: ['Pending', 'நிலுவையில்'], completed: ['Completed', 'முடிந்தது'],
   markComplete: ['Mark completed', 'முடிந்ததாகக் குறி'], reopen: ['Reopen order', 'ஆர்டரை மீண்டும் திற'], updated: ['Order updated', 'ஆர்டர் புதுப்பிக்கப்பட்டது'],
   serverError: ['Something went wrong. Please try again.', 'சிக்கல் ஏற்பட்டது. மீண்டும் முயலுங்கள்.'],
+  adminUnavailable: ['Admin login requires the full store server and is unavailable on this static GitHub Pages site.', 'நிர்வாகி உள்நுழைவுக்கு முழு கடை சேவையகம் தேவை; இந்த static GitHub Pages தளத்தில் கிடைக்காது.'],
   invalidRequest: ['Please try that again.', 'மீண்டும் முயலுங்கள்.'],
   invalidFields: ['Check the required fields and try again.', 'தேவையான விவரங்களைச் சரிபார்த்து மீண்டும் முயலுங்கள்.'],
   invalidMrp: ['MRP must be at least the selling price.', 'அதிகபட்ச சில்லறை விலை விற்பனை விலைக்குச் சமமாகவோ அதிகமாகவோ இருக்க வேண்டும்.'],
