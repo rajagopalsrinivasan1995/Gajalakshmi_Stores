@@ -1,5 +1,7 @@
 # Gajalakshmi Stores
 
+Buy a products
+
 A mobile-friendly grocery store with a customer storefront and an admin dashboard in English and Tamil. The initial catalog contains eight sample products, with illustrative photos and sample prices.
 
 ## Run locally on Windows
