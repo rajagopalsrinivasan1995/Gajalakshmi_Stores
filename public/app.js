@@ -2,6 +2,7 @@
   api, brand, busy, categoryIcon, closePanel, countLabel, escape, focusAction, formError,
   icon, imageOf, languageButton, load, local, money, openPanel, panel, persist, site, t, toast, toggleLanguage
 } from './shared.js';
+import { staticCatalog } from './catalog.js';
 
 if (/^\/admin\/?$/.test(location.pathname)) {
   const { startAdmin } = await import('./admin.js');
@@ -55,7 +56,16 @@ function startStore() {
       cart = new Map(Array.from(cart).filter(([id]) => available.has(id)));
       saveCart();
     } catch {
-      failed = true;
+      if (location.hostname.endsWith('github.io')) {
+        const { products: items, categories: options, ...fees } = staticCatalog;
+        products = items;
+        categories = options;
+        rules = fees;
+        ready = true;
+        failed = false;
+      } else {
+        failed = true;
+      }
     }
   }
 

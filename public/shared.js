@@ -57,7 +57,7 @@ export function languageButton() {
 }
 export function imageOf(product, lazy = true) {
   return product.image
-    ? `<img class="${product.image.startsWith('/assets/') ? 'sample-photo' : 'uploaded-photo'}" src="${escape(product.image)}" alt="" ${lazy ? 'loading="lazy"' : ''} decoding="async">`
+    ? `<img class="${product.image.includes('/assets/') ? 'sample-photo' : 'uploaded-photo'}" src="${escape(product.image.startsWith('/assets/') ? `.${product.image}` : product.image)}" alt="" ${lazy ? 'loading="lazy"' : ''} decoding="async">`
     : `<span class="photo-placeholder" aria-hidden="true">${icon('image')}</span>`;
 }
 export function openPanel(title, content, appearance = '') {
