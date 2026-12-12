@@ -31,7 +31,7 @@ The catalog, image uploads and orders are stored in `data/store.sqlite`. The sto
 Customers select **Account → Create account** and enter an email address, username, Indian mobile number and date of birth. The setup email verifies ownership of the email address. Customers then choose a password and log in with their email and password.
 
 1. In Supabase Auth, enable the email provider and **Confirm email**. Set **Site URL** to the store origin, for example `http://127.0.0.1:3000` when testing locally.
-2. Replace the **Confirm signup** email body with [the store’s email template](supabase/templates/confirm-signup.html). Use `Gajalakshmi Stores — Set your password` as its subject. The template opens the password form and exchanges the one-time token when the customer submits it.
+2. Use [the store’s email template](supabase/templates/confirm-signup.html) for both **Confirm signup** and **Reset password**. Use `Gajalakshmi Stores — Set your password` as the subject. Both emails open the password form. The one-time token is exchanged when the customer submits it.
 3. Set `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` in the app environment. For local testing, copy `.env.example` to `.env` and fill in those two fields. Restart the store.
 4. To send to customer addresses outside the Supabase project team, connect a [custom SMTP provider](https://supabase.com/docs/guides/auth/auth-smtp) in Supabase. Disable email click tracking for setup messages so the original link reaches the customer.
 

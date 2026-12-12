@@ -64,7 +64,7 @@ async function authRequest(path, { method = 'GET', body, token } = {}) {
   } catch {
     problem(503, 'customerAuthUnavailable');
   }
-  const result = response.status === 204 ? {} : await response.json().catch(() => ({}));
+  const result = response.status === 204 ? {} : (await response.json().catch(() => null)) ?? {};
   if (response.status === 429) problem(429, 'tooManyAttempts');
   return { status: response.status, ok: response.ok, data: result, code: result?.code || result?.error_code };
 }
@@ -92,6 +92,8 @@ export function customerRoutes({ json, readJson, cookieAttrs }) {
       const input = await readJson(req);
       const email = emailOf(input);
       const data = validateSignup(input);
+      const settings = await authRequest('/settings');
+      if (!settings.ok || settings.data.mailer_autoconfirm !== false) problem(503, 'customerAuthSetup');
       // Supabase sends the confirmation link. The shopper never sees this temporary password.
       const password = `${randomBytes(30).toString('base64url')}!aA7`;
       const signup = await authRequest('/signup', { method: 'POST', body: { email, password, data } });
@@ -101,8 +103,9 @@ export function customerRoutes({ json, readJson, cookieAttrs }) {
     },
     async 'POST/resend'(req, res) {
       const email = emailOf(await readJson(req));
-      const result = await authRequest('/resend', { method: 'POST', body: { type: 'signup', email } });
-      if (!result.ok && !['user_not_found', 'user_already_exists', 'email_exists'].includes(result.code)) problem(502, 'customerEmailUnavailable');
+      // Recovery works if the old setup link was redeemed before a password was chosen.
+      const result = await authRequest('/recover', { method: 'POST', body: { email } });
+      if (!result.ok && result.code !== 'user_not_found') problem(502, 'customerEmailUnavailable');
       return json(res, 202, { accepted: true });
     },
     async 'POST/verify'(req, res) {
