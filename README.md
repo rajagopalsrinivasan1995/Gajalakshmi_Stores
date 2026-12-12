@@ -35,6 +35,14 @@ Customers select **Account → Create account** and enter an email address, user
 3. Set `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` in the app environment. For local testing, copy `.env.example` to `.env` and fill in those two fields. Restart the store.
 4. To send to customer addresses outside the Supabase project team, connect a [custom SMTP provider](https://supabase.com/docs/guides/auth/auth-smtp) in Supabase. Disable email click tracking for setup messages so the original link reaches the customer.
 
+## Public demo with GitHub Codespaces and Supabase
+
+1. Push the source to a private GitHub repository. In the repository, open **Code → Codespaces → New with options** and select the `main` branch. Add the Supabase settings from the table below as Codespaces secrets. Use your personal account’s included usage for a free demo.
+2. From the Codespaces terminal, run `npm run admin:create` to create the demo admin securely against the connected database. Save the generated password privately. Run `npm start` to launch the store.
+3. In **Ports**, find port `3000` and select **Port Visibility → Public**. Copy its `https://…app.github.dev` URL. Use this URL as **Site URL** in Supabase Auth before testing password setup emails.
+
+The forwarded link works while the Codespace runs. After restarting a Codespace, start the app and check the port visibility again. The repo can stay private while the forwarded app is public.
+
 ## Public demo with GitHub, Supabase and Render
 
 Push the source to a private GitHub repository and connect it to a Render Blueprint using `render.yaml`. Use a dedicated Supabase project for this store. Fill in the following environment settings in Render.

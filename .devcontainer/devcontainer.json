@@ -1,0 +1,27 @@
+{
+  "name": "Gajalakshmi Stores",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:24-bookworm",
+  "postCreateCommand": "npm ci",
+  "forwardPorts": [3000],
+  "portsAttributes": {
+    "3000": {
+      "label": "Gajalakshmi Stores"
+    }
+  },
+  "remoteEnv": {
+    "HOST": "0.0.0.0",
+    "PORT": "3000",
+    "STORE_SECURE_COOKIE": "1"
+  },
+  "secrets": {
+    "DATABASE_URL": {
+      "description": "Supabase Postgres Session pooler connection URI with the database password filled in."
+    },
+    "SUPABASE_URL": {
+      "description": "Supabase project URL."
+    },
+    "SUPABASE_PUBLISHABLE_KEY": {
+      "description": "Supabase project's publishable API key."
+    }
+  }
+}

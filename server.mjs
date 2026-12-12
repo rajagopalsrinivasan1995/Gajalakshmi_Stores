@@ -120,6 +120,10 @@ if (['--create-admin', '--reset-admin'].includes(adminCommand)) {
 
 const host = process.env.HOST || '127.0.0.1';
 const port = Number(process.env.PORT || 3000);
+const { CODESPACES, CODESPACE_NAME, GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN } = process.env;
+const codespaceOrigin = CODESPACES === 'true' && CODESPACE_NAME && GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN
+  ? `https://${CODESPACE_NAME}-${port}.${GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN}`
+  : null;
 const sessionAge = 8 * 60 * 60;
 const secureCookie = process.env.STORE_SECURE_COOKIE === '1';
 const cookieAttrs = `Path=/; HttpOnly; SameSite=Strict${secureCookie ? '; Secure' : ''}`;
@@ -298,7 +302,9 @@ async function api(req, res, pathname) {
       let actual;
       try { actual = new URL(origin); }
       catch { problem(403, 'invalidRequest'); }
-      if (!['http:', 'https:'].includes(actual.protocol) || actual.host !== req.headers.host) problem(403, 'invalidRequest');
+      if (!['http:', 'https:'].includes(actual.protocol) || (actual.host !== req.headers.host && actual.origin !== codespaceOrigin)) {
+        problem(403, 'invalidRequest');
+      }
     }
   }
   if (pathname.startsWith('/api/customer/')) return customerApi(req, res, pathname);
