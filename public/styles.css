@@ -153,8 +153,9 @@ del { color: var(--muted); font-size: 12px; font-weight: 450; }
 .empty-state .button { margin-top: 6px; }
 .footer { background: white; border-top: 1px solid var(--line); }
 .footer-inner { min-height: 85px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-.footer-inner > a:last-child { color: var(--muted); font-size: 13px; display: inline-flex; align-items: center; gap: 7px; }
-.footer-inner > a:last-child .icon { width: 15px; height: 15px; }
+.footer-inner > a:last-child, .footer-admin { color: var(--muted); font-size: 13px; display: inline-flex; align-items: center; gap: 7px; }
+.footer-admin { border: 0; padding: 0; background: transparent; }
+.footer-inner > a:last-child .icon, .footer-admin .icon { width: 15px; height: 15px; }
 
 dialog { color: var(--ink); border: 1px solid var(--line); border-radius: 17px; width: min(470px, calc(100% - 28px)); padding: 0; box-shadow: 0 20px 70px #24113845; max-height: 92dvh; }
 dialog::backdrop { background: #20102c82; }

@@ -75,7 +75,7 @@ function startStore() {
       <header class="store-header">
         <div class="utility"><div class="wrap utility-inner">
           <span class="delivery-message">${icon('truck')} ${escape(t('deliveryStrip', { amount: threshold }))}</span>
-          <div class="utility-actions">${languageButton()}<span class="utility-rule"></span><a href="./admin" class="utility-button" data-action="admin">${icon('lock')} ${t('adminLogin')}</a></div>
+          <div class="utility-actions">${languageButton()}<span class="utility-rule"></span><button type="button" class="utility-button" data-action="admin">${icon('lock')} ${t('adminLogin')}</button></div>
         </div></div>
         <div class="wrap header-main">
           ${brand()}
@@ -107,7 +107,7 @@ function startStore() {
         </section>
         <section id="catalog" class="catalog" aria-labelledby="catalog-title"></section>
       </main>
-      <footer class="footer"><div class="wrap footer-inner">${brand()}<a href="./admin" data-action="admin">${icon('lock')}${t('adminLogin')}</a></div></footer>`;
+      <footer class="footer"><div class="wrap footer-inner">${brand()}<button type="button" class="footer-admin" data-action="admin">${icon('lock')}${t('adminLogin')}</button></div></footer>`;
     renderCatalog();
   }
 
@@ -296,6 +296,8 @@ function startStore() {
         if (location.hostname.endsWith('github.io')) {
           event.preventDefault();
           openPanel(t('adminLogin'), `<p>${t('adminUnavailable')}</p>`);
+        } else {
+          location.assign('/admin');
         }
         break;
     }
