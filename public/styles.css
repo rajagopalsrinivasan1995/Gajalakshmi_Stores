@@ -76,7 +76,7 @@ html[lang="en"] .language span:first-of-type, html[lang="ta"] .language span:las
   margin-top: 23px;
   border-radius: 17px;
   min-height: 347px;
-  background: #250c34 url('/assets/hero.jpg') center center / cover no-repeat;
+  background: #250c34 url('./assets/hero.jpg') center center / cover no-repeat;
   color: white;
 }
 .hero-content { position: relative; z-index: 1; padding: 30px 48px; width: min(52%, 615px); }

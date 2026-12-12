@@ -46,7 +46,7 @@ export async function api(path, method = 'GET', body) {
 
 export function brand() {
   return `<a href="/" class="brand" aria-label="${t('brand')}">
-    <img src="/assets/mark.svg" alt="" width="44" height="44">
+    <img src="./assets/mark.svg" alt="" width="44" height="44">
     <span>${language === 'ta' ? 'கஜலட்சுமி <small>ஸ்டோர்ஸ்</small>' : 'Gajalakshmi <small>STORES</small>'}</span>
   </a>`;
 }
